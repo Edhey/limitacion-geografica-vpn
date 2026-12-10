@@ -257,10 +257,10 @@ export default function App() {
       {/* Top Performance Control Bar */}
       <header className="stage-bar">
         <div className="brand-pill">
-          <div className="brand-badge">网</div>
+          <div className="seal-badge">网</div>
           <div>
-            <div className="brand-title">Caso 6 · Performance en Directo</div>
-            <div className="brand-sub">Estudiante en China vs. Gran Cortafuegos (GFW)</div>
+            <div className="brand-title">Caso 6 · Atrapado tras el Cortafuegos</div>
+            <div className="brand-sub hanzi">中国 · 防火墙 · 隧道 ◆ Simulador en Directo</div>
           </div>
         </div>
 
@@ -482,7 +482,7 @@ export default function App() {
               )}
               <div>
                 <h3>DragonShield VPN</h3>
-                <span>Cliente de Acceso Remoto</span>
+                <span className="hanzi">龙盾 · Acceso Remoto</span>
               </div>
             </div>
 
@@ -503,7 +503,9 @@ export default function App() {
           {/* Step 1: Protocol */}
           <div>
             <div className="section-label">
-              <span>1. Protocolo VPN</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span className="seal-mini">优</span> 1. Protocolo VPN
+              </span>
               <span className="mono">{protocol.port}</span>
             </div>
             <div className="proto-grid">
@@ -550,7 +552,9 @@ export default function App() {
           {/* Step 2: Server Choice */}
           <div>
             <div className="section-label">
-              <span>2. Elección de Servidor</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span className="seal-mini">流</span> 2. Elección de Servidor
+              </span>
               <span>Cercanía vs. Catálogo</span>
             </div>
             <div className="server-list">
@@ -632,8 +636,8 @@ export default function App() {
       <footer className="topology-bar">
         <div className="topology-head">
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Radio size={15} color="#e3b04b" />
-            <strong style={{ fontSize: 13 }}>
+            <span className="seal-mini">路</span>
+            <strong style={{ fontSize: 13, color: '#fdf8ef' }}>
               Topología en Vivo: Acceso Remoto (Cliente-Servidor)
             </strong>
           </div>
