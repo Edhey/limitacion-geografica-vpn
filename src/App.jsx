@@ -85,9 +85,9 @@ const SERVERS = [
       { title: 'Stranger Things', meta: '4K Dolby · Sin cortes', theme: 'retro' },
     ],
     ytVideos: [
-      { title: 'Cómo funciona el Gran Cortafuegos (DPI)', meta: '4K 60fps · 0% buffering', theme: 'tech' },
-      { title: 'Lo-Fi Beats para estudiar Redes', meta: 'En directo · 1080p60', theme: 'lanterns' },
-      { title: 'Tour nocturno por Shibuya, Tokio', meta: '4K HDR · Fluido', theme: 'cyberpunk' },
+      { title: '【4K HDR】Night Walk in Tokyo Shibuya', meta: '4K HDR · 0% buffering', theme: 'cyberpunk', youtubeId: '0nTO4zSEpOs' },
+      { title: 'lofi hip hop radio · beats to study', meta: 'En directo · 1080p60', theme: 'lanterns', youtubeId: 'jfKfPfyJRdk' },
+      { title: 'COSTA RICA IN 4K 60fps HDR', meta: '4K 60fps · Fluido', theme: 'tech', youtubeId: 'LXb3EKWsInQ' },
     ],
   },
   {
@@ -107,9 +107,9 @@ const SERVERS = [
       { title: 'Arcane', meta: '4K · 48 Mbps estables', theme: 'lanterns' },
     ],
     ytVideos: [
-      { title: 'VPN: SoftEther vs OpenVPN explicado', meta: '4K 60fps · Instantáneo', theme: 'tech' },
-      { title: 'Resumen Champions League', meta: '1080p60 · Sin cortes', theme: 'cyberpunk' },
-      { title: 'Documental Cables Submarinos Asia', meta: '4K · Fluido', theme: 'lanterns' },
+      { title: 'Big Buck Bunny 60fps 4K (Blender)', meta: '4K 60fps · Instantáneo', theme: 'tech', youtubeId: 'aqz-KE-bpKQ' },
+      { title: '【4K HDR】Night Walk in Tokyo Shibuya', meta: '4K HDR · Sin cortes', theme: 'cyberpunk', youtubeId: '0nTO4zSEpOs' },
+      { title: 'lofi hip hop radio · beats to study', meta: 'En directo · Fluido', theme: 'lanterns', youtubeId: 'jfKfPfyJRdk' },
     ],
   },
   {
@@ -129,9 +129,9 @@ const SERVERS = [
       { title: 'Friends (US)', meta: '360p · Cortes frecuentes', theme: 'lanterns' },
     ],
     ytVideos: [
-      { title: 'Highlights NBA (Catálogo US)', meta: '480p · Cargando...', theme: 'tech' },
-      { title: 'Podcast Tech Silicon Valley', meta: '360p · Con pausas', theme: 'cyberpunk' },
-      { title: 'Trailer Ciencia Ficción 4K', meta: 'Bajada automática a 480p', theme: 'retro' },
+      { title: 'COSTA RICA IN 4K 60fps HDR', meta: '480p · Cargando...', theme: 'tech', youtubeId: 'LXb3EKWsInQ' },
+      { title: 'Big Buck Bunny 60fps 4K (Blender)', meta: '360p · Con pausas', theme: 'cyberpunk', youtubeId: 'aqz-KE-bpKQ' },
+      { title: 'lofi hip hop radio · beats to study', meta: 'Bajada automática a 480p', theme: 'retro', youtubeId: 'jfKfPfyJRdk' },
     ],
   },
   {
@@ -147,9 +147,9 @@ const SERVERS = [
     load: 'Media (68%)',
     catalog: [],
     ytVideos: [
-      { title: 'YouTube sí carga (pero con lag)', meta: '480p · Ping 265 ms', theme: 'tech' },
-      { title: 'Por qué Netflix bloquea IPs de VPN', meta: '720p · Pausas', theme: 'retro' },
-      { title: 'Reputación de IP en streaming', meta: '480p · Lento', theme: 'cyberpunk' },
+      { title: 'COSTA RICA IN 4K 60fps HDR', meta: '480p · Ping 265 ms', theme: 'tech', youtubeId: 'LXb3EKWsInQ' },
+      { title: 'Big Buck Bunny 60fps 4K (Blender)', meta: '480p · Pausas', theme: 'retro', youtubeId: 'aqz-KE-bpKQ' },
+      { title: '【4K HDR】Night Walk in Tokyo Shibuya', meta: '480p · Lento', theme: 'cyberpunk', youtubeId: '0nTO4zSEpOs' },
     ],
   },
 ];
@@ -332,7 +332,9 @@ export default function App() {
             <div className="url-bar mono">
               <Lock size={13} color={isTunnelUp ? '#10b981' : '#f87171'} />
               <span className="url-text">
-                https://www.{activeTab === 'netflix' ? 'netflix.com/browse' : 'youtube.com/watch?v=vpn-demo'}
+                {activeTab === 'netflix'
+                  ? 'https://www.netflix.com/browse'
+                  : `https://www.youtube.com/watch?v=${currentMedia?.youtubeId || '0nTO4zSEpOs'}`}
               </span>
               <button className="reload-btn" onClick={triggerConnectPulse}>
                 <RefreshCw size={12} />

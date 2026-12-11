@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Play, Pause, Volume2, VolumeX, Upload, Maximize2 } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, Upload, Maximize2, ExternalLink } from 'lucide-react';
 
 const SUBTITLES = {
   cyberpunk: [
@@ -47,6 +47,7 @@ export default function VideoPlayer({
 
   const theme = media?.theme || 'cyberpunk';
   const subtitles = SUBTITLES[theme] || SUBTITLES.cyberpunk;
+  const isRealYouTube = activeTab === 'youtube' && Boolean(media?.youtubeId) && !customVideoUrl;
 
   // Simulate realistic buffering stutters when lagging (US server)
   useEffect(() => {
@@ -87,7 +88,7 @@ export default function VideoPlayer({
 
   // Procedural 60fps cinematic video renderer (zero downloads needed)
   useEffect(() => {
-    if (customVideoUrl) return;
+    if (customVideoUrl || isRealYouTube) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -301,7 +302,7 @@ export default function VideoPlayer({
 
     animId = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(animId);
-  }, [theme, isPlaying, stutterPaused, isLagging, customVideoUrl]);
+  }, [theme, isPlaying, stutterPaused, isLagging, customVideoUrl, isRealYouTube]);
 
   const handleFileUpload = (e) => {
     const file = e.target.files?.[0];
@@ -319,8 +320,18 @@ export default function VideoPlayer({
 
   return (
     <div className={`video-stage ${isLagging ? 'lagging' : ''}`}>
-      {/* Visual Video Layer (either user's local MP4 or built-in animated cinema canvas) */}
-      {customVideoUrl ? (
+      {/* Visual Video Layer: real YouTube embed, user's local MP4, or built-in cinema canvas */}
+      {isRealYouTube ? (
+        <iframe
+          key={media.youtubeId}
+          src={`https://www.youtube-nocookie.com/embed/${media.youtubeId}?autoplay=1&mute=1&rel=0&modestbranding=1`}
+          title={media.title}
+          className={`video-media ${isLagging ? 'low-res' : ''}`}
+          style={{ border: 0 }}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        />
+      ) : customVideoUrl ? (
         <video
           ref={videoRef}
           src={customVideoUrl}
@@ -340,28 +351,44 @@ export default function VideoPlayer({
       )}
 
       {/* Top Overlay: Title + Quality Badge */}
-      <div className="video-overlay-top">
+      <div className="video-overlay-top" style={isRealYouTube ? { pointerEvents: 'none' } : undefined}>
         <div className="video-title-chip">
           <span className="live-dot" style={{ background: isLagging ? '#f59e0b' : '#10b981' }} />
           <span>{media?.title}</span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <button
-            className="upload-vid-btn"
-            title="Cargar un vídeo .mp4 local opcional"
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <Upload size={11} />
-            {customVideoUrl ? 'Cambiar MP4' : 'Tu MP4'}
-          </button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="video/*"
-            style={{ display: 'none' }}
-            onChange={handleFileUpload}
-          />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, pointerEvents: 'auto' }}>
+          {isRealYouTube ? (
+            <a
+              href={`https://www.youtube.com/watch?v=${media.youtubeId}`}
+              target="_blank"
+              rel="noreferrer"
+              className="upload-vid-btn"
+              style={{ textDecoration: 'none' }}
+              title="Abrir vídeo original en YouTube"
+            >
+              <ExternalLink size={11} />
+              YouTube
+            </a>
+          ) : (
+            <>
+              <button
+                className="upload-vid-btn"
+                title="Cargar un vídeo .mp4 local opcional"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Upload size={11} />
+                {customVideoUrl ? 'Cambiar MP4' : 'Tu MP4'}
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="video/*"
+                style={{ display: 'none' }}
+                onChange={handleFileUpload}
+              />
+            </>
+          )}
           <span className={`quality-pill ${isLagging ? 'sd' : 'uhd'}`}>
             {isLagging ? '480p · BUFFERING' : '4K ULTRA HD · 60 FPS'}
           </span>
@@ -381,59 +408,61 @@ export default function VideoPlayer({
         </div>
       )}
 
-      {/* Cinematic Subtitles when playing smoothly */}
-      {!stutterPaused && !customVideoUrl && (
+      {/* Cinematic Subtitles when playing smoothly (only for built-in canvas) */}
+      {!stutterPaused && !customVideoUrl && !isRealYouTube && (
         <div className="video-subtitle">{subtitles[subIndex]}</div>
       )}
 
-      {/* Bottom Video Controls */}
-      <div className="video-overlay-bottom">
-        <div className="progress-track" style={{ marginBottom: 8 }}>
-          <div
-            className="progress-fill"
-            style={{
-              width: `${isLagging ? 16 : (elapsed / 120) * 100}%`,
-              background:
-                activeTab === 'netflix'
-                  ? isLagging
+      {/* Bottom Video Controls (YouTube iframe already provides native controls) */}
+      {!isRealYouTube && (
+        <div className="video-overlay-bottom">
+          <div className="progress-track" style={{ marginBottom: 8 }}>
+            <div
+              className="progress-fill"
+              style={{
+                width: `${isLagging ? 16 : (elapsed / 120) * 100}%`,
+                background:
+                  activeTab === 'netflix'
+                    ? isLagging
+                      ? '#f59e0b'
+                      : '#e50914'
+                    : isLagging
                     ? '#f59e0b'
-                    : '#e50914'
-                  : isLagging
-                  ? '#f59e0b'
-                  : '#ff0033',
-            }}
-          />
-        </div>
-
-        <div className="video-controls-row">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button
-              className="icon-ctrl-btn"
-              onClick={() => setIsPlaying((p) => !p)}
-              aria-label="Play o Pausa"
-            >
-              {isPlaying && !stutterPaused ? <Pause size={14} /> : <Play size={14} />}
-            </button>
-            <button
-              className="icon-ctrl-btn"
-              onClick={() => setIsMuted((m) => !m)}
-              aria-label="Silenciar"
-            >
-              {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
-            </button>
-            <span className="mono" style={{ fontSize: 11, color: '#e2e8f0' }}>
-              {formatTime(elapsed)} / 02:00
-            </span>
+                    : '#ff0033',
+              }}
+            />
           </div>
 
-          <div className="mono" style={{ fontSize: 10.5, color: '#cbd5e1', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span>
-              {protocolName} + Stealth · {ping} ms · {bandwidth} Mbps
-            </span>
-            <Maximize2 size={12} />
+          <div className="video-controls-row">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <button
+                className="icon-ctrl-btn"
+                onClick={() => setIsPlaying((p) => !p)}
+                aria-label="Play o Pausa"
+              >
+                {isPlaying && !stutterPaused ? <Pause size={14} /> : <Play size={14} />}
+              </button>
+              <button
+                className="icon-ctrl-btn"
+                onClick={() => setIsMuted((m) => !m)}
+                aria-label="Silenciar"
+              >
+                {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+              </button>
+              <span className="mono" style={{ fontSize: 11, color: '#e2e8f0' }}>
+                {formatTime(elapsed)} / 02:00
+              </span>
+            </div>
+
+            <div className="mono" style={{ fontSize: 10.5, color: '#cbd5e1', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span>
+                {protocolName} + Stealth · {ping} ms · {bandwidth} Mbps
+              </span>
+              <Maximize2 size={12} />
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
