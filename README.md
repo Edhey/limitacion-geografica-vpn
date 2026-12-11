@@ -1,6 +1,6 @@
 # Caso 6 · Simulador VPN desde China (Netflix & YouTube)
 
-Aplicación interactiva en React + Vite creada para una presentación grupal sobre el **Caso 6: Contenido bloqueado geográficamente** (estudiante en China sorteando el Gran Cortafuegos / GFW).
+Aplicación interactiva en React + Vite creada para una presentación grupal sobre el **Caso 6: Contenido bloqueado geográficamente** (estudiante en China sorteando el Gran Cortafuegos / GFW) [Demo en vivo](https://limitacion-geografica-vpn.vercel.app).
 
 ## Funcionalidades
 
