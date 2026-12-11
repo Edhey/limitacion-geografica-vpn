@@ -86,7 +86,7 @@ const SERVERS = [
     ],
     ytVideos: [
       { title: '【4K HDR】Night Walk in Tokyo Shibuya', meta: '4K HDR · 0% buffering', theme: 'cyberpunk', youtubeId: '0nTO4zSEpOs' },
-      { title: 'lofi hip hop radio · beats to study', meta: 'En directo · 1080p60', theme: 'lanterns', youtubeId: 'jfKfPfyJRdk' },
+      { title: 'Big Buck Bunny 60fps 4K (Blender)', meta: '4K 60fps · Vídeo oficial', theme: 'lanterns', youtubeId: 'aqz-KE-bpKQ' },
       { title: 'COSTA RICA IN 4K 60fps HDR', meta: '4K 60fps · Fluido', theme: 'tech', youtubeId: 'LXb3EKWsInQ' },
     ],
   },
@@ -109,7 +109,7 @@ const SERVERS = [
     ytVideos: [
       { title: 'Big Buck Bunny 60fps 4K (Blender)', meta: '4K 60fps · Instantáneo', theme: 'tech', youtubeId: 'aqz-KE-bpKQ' },
       { title: '【4K HDR】Night Walk in Tokyo Shibuya', meta: '4K HDR · Sin cortes', theme: 'cyberpunk', youtubeId: '0nTO4zSEpOs' },
-      { title: 'lofi hip hop radio · beats to study', meta: 'En directo · Fluido', theme: 'lanterns', youtubeId: 'jfKfPfyJRdk' },
+      { title: 'COSTA RICA IN 4K 60fps HDR', meta: '4K 60fps · Fluido', theme: 'lanterns', youtubeId: 'LXb3EKWsInQ' },
     ],
   },
   {
@@ -131,7 +131,7 @@ const SERVERS = [
     ytVideos: [
       { title: 'COSTA RICA IN 4K 60fps HDR', meta: '480p · Cargando...', theme: 'tech', youtubeId: 'LXb3EKWsInQ' },
       { title: 'Big Buck Bunny 60fps 4K (Blender)', meta: '360p · Con pausas', theme: 'cyberpunk', youtubeId: 'aqz-KE-bpKQ' },
-      { title: 'lofi hip hop radio · beats to study', meta: 'Bajada automática a 480p', theme: 'retro', youtubeId: 'jfKfPfyJRdk' },
+      { title: '【4K HDR】Night Walk in Tokyo Shibuya', meta: 'Bajada automática a 480p', theme: 'retro', youtubeId: '0nTO4zSEpOs' },
     ],
   },
   {
@@ -188,7 +188,7 @@ const SCENES = [
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('netflix');
+  const [activeTab, setActiveTab] = useState('youtube');
   const [vpnOn, setVpnOn] = useState(false);
   const [protocolId, setProtocolId] = useState('wireguard');
   const [obfuscation, setObfuscation] = useState(false);
